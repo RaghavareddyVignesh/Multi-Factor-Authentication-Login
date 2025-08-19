@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verify Registration OTP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #4a90e2, #50e3c2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 16px;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.2),
+                0 0 20px rgba(80, 227, 194, 0.6);
+            padding: 30px 25px;
+            max-width: 400px;
+            width: 100%;
+            color: #fff;
+            animation: scaleFadeIn 0.8s ease forwards;
+            opacity: 0;
+            transform: scale(0.95);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        h3 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+            user-select: none;
+        }
+        .otp-group {
+            margin-bottom: 20px;
+        }
+        .otp-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            user-select: none;
+        }
+        .otp-inputs {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .otp-inputs input {
+            width: 45px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.3);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            user-select: text;
+        }
+        .otp-inputs input:focus {
+            background: rgba(255, 255, 255, 0.4);
+            outline: none;
+            box-shadow: 0 0 12px #50e3c2;
+            color: #fff;
+        }
+        .btn-success {
+            width: 100%;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(80, 227, 194, 0.7);
+            background: linear-gradient(135deg, #50e3c2, #4a90e2);
+            color: white;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-success:hover {
+            background: linear-gradient(135deg, #4a90e2, #50e3c2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.85);
+        }
+        .alert {
+            font-size: 0.85rem;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        p {
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        a {
+            color: #d7f2ef;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        a:hover {
+            color: #50e3c2;
+        }
+        /* Animation keyframes */
+        @keyframes scaleFadeIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h3>Verify Your OTP</h3>
+
+        <!-- show flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <div class="alert alert-{{ 'danger' if category == 'error' else category }} small">
+                {{ msg }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- If your view sets `message` context variable, show it too -->
+        {% if message %}
+          <div class="alert alert-danger small">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('verify_registration_otp') }}" id="otpForm">
+            <div class="otp-group">
+                <label>Email OTP</label>
+                <div class="otp-inputs" id="otpEmailInputs">
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_email_0" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_email_1" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_email_2" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_email_3" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_email_4" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_email_5" required />
+                </div>
+            </div>
+
+            <div class="otp-group">
+                <label>Phone OTP</label>
+                <div class="otp-inputs" id="otpPhoneInputs">
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_phone_0" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_phone_1" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_phone_2" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_phone_3" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_phone_4" required />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" name="otp_phone_5" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Verify</button>
+        </form>
+
+        <p>
+            <a href="{{ url_for('resend_registration_otp') }}">Resend OTP</a>
+            &nbsp;|&nbsp;
+            <a href="{{ url_for('register') }}">Edit details</a>
+        </p>
+    </div>
+
+<script>
+    // Automatically focus next input, and allow backspace to move back
+    function setupOtpInputs(containerId) {
+        const inputs = document.querySelectorAll(`#${containerId} input`);
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === "Backspace" && input.value.length === 0 && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+    }
+
+    setupOtpInputs('otpEmailInputs');
+    setupOtpInputs('otpPhoneInputs');
+</script>
+</body>
+</html>
